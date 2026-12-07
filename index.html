@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổ 2 - 12 Sinh</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #e9f5db, #d8f3dc, #b7e4c7, #95d5b2);
+    --header-bg: linear-gradient(135deg, rgba(183, 228, 199, 0.92), rgba(149, 213, 178, 0.95));
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(255, 255, 255, 0.85);
+    --text-main: #1b4332;
+    --text-sub: #2d6a4f;
+    --accent: #52b788;
+    --accent-hover: #40916c;
+    --accent-soft: #d8f3dc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin: 0;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* SYNC BADGE */
+.sync-bar {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid #95d5b2;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(27, 67, 50, 0.1);
+}
+
+.sync-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #40916c;
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.3);
+    animation: pulse 2s infinite;
+}
+
+.sync-dot.saving {
+    background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.75; }
+}
+
+/* HEADER */
+header {
+    background: var(--header-bg);
+    text-align: center;
+    padding: 55px 20px 65px;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    box-shadow: 0 10px 30px rgba(45, 106, 79, 0.12);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+    position: relative;
+}
+
+.school-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 18px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(27, 67, 50, 0.1);
+    border: 2px solid #b7e4c7;
+}
+
+.school-logo-wrap img {
+    height: 76px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+header h1 {
+    font-size: 40px;
+    margin: 0;
+    font-weight: 700;
+    color: #1b4332;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    margin: 12px auto 0;
+    font-size: 18px;
+    color: #2d6a4f;
+    max-width: 680px;
+    font-weight: 500;
+}
+
+.cute-tag {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #2d6a4f;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #95d5b2;
+}
+
+/* SECTION TITLES */
+.section-title {
+    text-align: center;
+    margin: 38px 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1b4332;
+}
+
+.section-sub {
+    text-align: center;
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #2d6a4f;
+}
+
+/* PROFILE SCROLL */
+.container-profile-scroll {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    padding: 30px 20px 40px;
+    overflow-x: auto;
+    flex-wrap: wrap;
+}
+
+.container-profile-scroll::-webkit-scrollbar {
+    height: 10px;
+}
+
+.container-profile-scroll::-webkit-scrollbar-thumb {
+    background: rgba(64, 145, 108, 0.35);
+    border-radius: 6px;
+}
+
+.card {
+    flex: 0 0 215px;
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--card-border);
+    padding: 24px 18px;
+    border-radius: 26px;
+    box-shadow: 0 8px 25px rgba(45, 106, 79, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 16px 38px rgba(45, 106, 79, 0.2);
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.card img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3.5px solid #74c69d;
+    margin: 0 auto 12px;
+    background: #d8f3dc;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: #1b4332;
+}
+
+.card p {
+    margin: 4px 0;
+    color: #2d6a4f;
+    font-size: 14px;
+}
+
+.member-role {
+    display: inline-block;
+    background: #d8f3dc;
+    color: #1b4332;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 4px auto 6px;
+}
+
+.member-motto {
+    font-style: italic;
+    font-size: 13px !important;
+    color: #40916c !important;
+    min-height: 36px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.profile-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    background: var(--accent);
+    color: white;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+}
+
+.profile-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(64, 145, 108, 0.3);
+}
+
+.btn-secondary {
+    background: #e9f5db;
+    color: #1b4332;
+    border: 1.5px solid #95d5b2;
+}
+
+.btn-secondary:hover {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+/* BÀI TẬP */
+.container-bai {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 25px 20px 40px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.lesson-card {
+    flex: 0 0 225px;
+    position: relative;
+}
+
+.status-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.status-done {
+    background: #b7e4c7;
+    color: #1b4332;
+}
+
+.status-doing {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-todo {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.lesson-preview {
+    font-size: 13px !important;
+    color: #2d6a4f !important;
+    min-height: 38px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 6px !important;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 32px 20px;
+    background: var(--header-bg);
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    border-top: 2px solid rgba(255, 255, 255, 0.75);
+    color: #1b4332;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 67, 50, 0.45);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #f7fcf9;
+    border: 2px solid #95d5b2;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: 0 20px 50px rgba(27, 67, 50, 0.25);
+    color: #1b4332;
+    animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.93); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #d8f3dc;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 21px;
+    color: #1b4332;
+}
+
+.close-btn {
+    background: #d8f3dc;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b4332;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: #95d5b2;
+}
+
+.form-group {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2d6a4f;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1.5px solid #b7e4c7;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1b4332;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #40916c;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1b4332;
+    color: #ffffff;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(27, 67, 50, 0.25);
+    transition: transform 0.3s ease;
+    z-index: 1100;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 600px) {
+    header h1 { font-size: 28px; }
+    header p { font-size: 15px; }
+    .card { flex: 0 0 85%; max-width: 310px; }
+    .sync-bar { top: 10px; right: 10px; font-size: 12px; padding: 5px 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TRẠNG THÁI ĐỒNG BỘ -->
+<div class="sync-bar" id="syncBar">
+    <span class="sync-dot" id="syncDot"></span>
+    <span id="syncText">Đang kết nối đồng bộ...</span>
+</div>
+
+<header>
+    <div class="school-logo-wrap">
+        <img src="https://thptchuyenbentre.edu.vn/uploads/news/2021_04/logo.gif" alt="Logo Trường THPT Chuyên Bến Tre" onerror="this.src='https://placehold.co/120x80/d8f3dc/1b4332?text=12+Sinh'">
+    </div>
+    <h1>Tổ 2 – Lớp 12 Sinh</h1>
+    <p>Trang web tổng hợp các bài tập, bài thuyết trình và sản phẩm học tập dễ thương của tổ</p>
+    <div class="cute-tag">🌱 Cùng nhau học tốt Sinh học &amp; chia sẻ tri thức xanh 🧬</div>
+</header>
+
+<!-- THÀNH VIÊN -->
+<h2 class="section-title">🌿 Thành viên Tổ 2 – 12 Sinh</h2>
+<p class="section-sub">Nhấn vào từng thẻ để xem chi tiết hoặc tự cập nhật hồ sơ cá nhân của bạn</p>
+<div class="container-profile-scroll" id="membersContainer"></div>
+
+<!-- BÀI TẬP BÀI 8 – 21 -->
+<h2 class="section-title">📚 Kho Bài Tập &amp; Sản Phẩm Học Tập (Bài 8 – Bài 21)</h2>
+<p class="section-sub">Mọi bài làm và link nộp bài sẽ được đồng bộ trực tiếp cho tất cả thành viên</p>
+<div class="container-bai" id="lessonsContainer"></div>
+
+<footer>
+    <div>© 2025 Tổ 2 - 12 Sinh</div>
+</footer>
+
+<!-- MODAL CẬP NHẬT THÀNH VIÊN -->
+<div class="modal-overlay" id="memberModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="memberModalTitle">🌿 Hồ sơ thành viên</h2>
+            <button class="close-btn" onclick="closeModal('memberModal')">&times;</button>
+        </div>
+        <form id="memberForm">
+            <input type="hidden" id="editMemberId">
+            <div style="text-align:center; margin-bottom:14px;">
+                <img id="previewMemberAvatar" src="" alt="Avatar" style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid #52b788;" onerror="this.src='https://placehold.co/100x100/d8f3dc/1b4332?text=12+Sinh'">
+            </div>
+            <div class="form-group">
+                <label for="memberName">Họ và tên thành viên</label>
+                <input type="text" id="memberName" required placeholder="Nhập tên của bạn...">
+            </div>
+            <div class="form-group">
+                <label for="memberRole">Vai trò / Chức vụ trong tổ</label>
+                <input type="text" id="memberRole" placeholder="Ví dụ: Tổ trưởng, Thư ký, Thành viên...">
+            </div>
+            <div class="form-group">
+                <label for="memberAvatar">Link ảnh đại diện (URL)</label>
+                <input type="url" id="memberAvatar" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label for="memberMotto">Châm ngôn học tập dễ thương</label>
+                <input type="text" id="memberMotto" placeholder="Ví dụ: Học Sinh hết mình, vui chơi hết sức!">
+            </div>
+            <div class="form-group">
+                <label for="memberBio">Giới thiệu ngắn / Sở thích môn Sinh</label>
+                <textarea id="memberBio" placeholder="Chia sẻ đôi dòng về bản thân hoặc phần kiến thức yêu thích..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="profile-btn btn-secondary" onclick="closeModal('memberModal')">Đóng</button>
+                <button type="submit" class="profile-btn">💾 Lưu &amp; Đồng bộ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL LÀM BÀI / CẬP NHẬT BÀI TẬP -->
+<div class="modal-overlay" id="lessonModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="lessonModalTitle">📝 Làm bài tập</h2>
+            <button class="close-btn" onclick="closeModal('lessonModal')">&times;</button>
+        </div>
+        <form id="lessonForm">
+            <input type="hidden" id="editLessonId">
+            <div class="form-group">
+                <label for="lessonStatus">Trạng thái hoàn thành</label>
+                <select id="lessonStatus">
+                    <option value="todo">🌱 Chưa làm</option>
+                    <option value="doing">🌿 Đang thực hiện</option>
+                    <option value="done">✅ Đã hoàn thành</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="lessonAuthor">Người cập nhật gần nhất</label>
+                <input type="text" id="lessonAuthor" placeholder="Nhập tên thành viên làm bài...">
+            </div>
+            <div class="form-group">
+                <label for="lessonLink">Link bài nộp / Canva / Google Drive</label>
+                <input type="url" id="lessonLink" placeholder="https://www.canva.com/... hoặc link Drive">
+            </div>
+            <div class="form-group">
+                <label for="lessonContent">Nội dung bài làm / Ghi chú tóm tắt</label>
+                <textarea id="lessonContent" placeholder="Ghi câu trả lời, dàn ý thuyết trình hoặc ghi chú cho cả tổ cùng xem..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <a id="lessonOriginalBtn" href="#" target="_blank" class="profile-btn btn-secondary">🔗 Mở trang gốc</a>
+                <button type="button" class="profile-btn btn-secondary" onclick="closeModal('lessonModal')">Đóng</button>
+                <button type="submit" class="profile-btn">💾 Lưu bài làm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast">Đã lưu thay đổi!</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// Dữ liệu mặc định ban đầu cho 5 thành viên Tổ 2 - 12 Sinh
+const DEFAULT_MEMBERS = [
+    {
+        id: "member_1",
+        name: "Minh Anh",
+        role: "Tổ trưởng",
+        avatar: "https://i.pinimg.com/170x/fc/d6/71/fcd6713a638ec6fd603c0f6971e0c662.jpg",
+        motto: "Yêu màu xanh lá và những chuỗi ADN kỳ diệu 🧬",
+        bio: "Thành viên Tổ 2 - Lớp 12 Sinh. Phụ trách tổng hợp bài thuyết trình và điều phối nhóm."
+    },
+    {
+        id: "member_2",
+        name: "Gia Huy",
+        role: "Tổ phó học tập",
+        avatar: "https://i.pinimg.com/236x/24/ca/4b/24ca4bcc4f8c31a822f155cc71820ce3.jpg",
+        motto: "Sinh học không khó vì đã có Tổ 2 cùng lo 🌱",
+        bio: "Đam mê di truyền học và sinh thái học. Luôn sẵn sàng hỗ trợ các bạn giải bài tập."
+    },
+    {
+        id: "member_3",
+        name: "Thanh Trúc",
+        role: "Thư ký nhóm",
+        avatar: "https://avatarngau.sbs/wp-content/uploads/2025/06/avatar-sieu-nhan-cho-nam.jpg",
+        motto: "Ghi chép cẩn thận, học tập nhẹ nhàng 🍃",
+        bio: "Phụ trách lưu trữ tài liệu, hình ảnh thực hành và cập nhật tiến độ bài tập."
+    },
+    {
+        id: "member_4",
+        name: "Khánh Vy",
+        role: "Thiết kế Slide",
+        avatar: "https://thuthuatnhanh.com/wp-content/uploads/2022/06/Anh-sieu-nhan-mau-do.jpg",
+        motto: "Biến kiến thức khô khan thành slide xanh mát ✨",
+        bio: "Chuyên thiết kế Canva và sơ đồ tư duy cho các bài thuyết trình của Tổ 2."
+    },
+    {
+        id: "member_5",
+        name: "Hoàng Nam",
+        role: "Thành viên",
+        avatar: "https://i.pinimg.com/564x/66/df/f9/66dff91fc53c5e9587f97a5ec8a44cb3.jpg",
+        motto: "Khám phá thế giới tự nhiên mỗi ngày 🌿",
+        bio: "Yêu thích thực hành thí nghiệm Sinh học và tìm hiểu về tiến hóa."
+    }
+];
+
+// Dữ liệu mặc định các bài từ Bài 8 đến Bài 21 (giữ nguyên các link gốc)
+const DEFAULT_LESSONS = [
+    { id: "bai_8", title: "Bài 8", defaultUrl: "bài8.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_9", title: "Bài 9", defaultUrl: "bài9.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_10", title: "Bài 10", defaultUrl: "bài10.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_11", title: "Bài 11", defaultUrl: "bài11.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_12", title: "Bài 12", defaultUrl: "bài12.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_13", title: "Bài 13", defaultUrl: "bài13.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_14", title: "Bài 14", defaultUrl: "bài14.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_15", title: "Bài 15", defaultUrl: "bài15.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_16", title: "Bài 16", defaultUrl: "bài16.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_17", title: "Bài 17", defaultUrl: "bài17.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_18", title: "Bài 18", defaultUrl: "bài18.html", customLink: "", status: "todo", author: "", content: "Nhấn nút để xem nội dung hoặc làm bài tập" },
+    { id: "bai_19_20", title: "Bài 19, 20", defaultUrl: "https://www.canva.com/design/DAG-cAcW4lQ/Vwa43n5z4NAFi6eRuOPSlQ/edit", customLink: "", status: "done", author: "Tổ 2", content: "Sản phẩm thuyết trình Canva Bài 19, 20" },
+    { id: "bai_21", title: "Bài 21", defaultUrl: "https://www.canva.com/design/DAHAFL4cEgw/KdXnSo7ZB8M5eNCoLCWnUQ/edit", customLink: "", status: "done", author: "Tổ 2", content: "Sản phẩm thuyết trình Canva Bài 21" }
+];
+
+let membersState = structuredClone(DEFAULT_MEMBERS);
+let lessonsState = structuredClone(DEFAULT_LESSONS);
+
+let db = null;
+let auth = null;
+let currentUser = null;
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'to2-12sinh-app';
+
+function setSyncStatus(state, text) {
+    const dot = document.getElementById('syncDot');
+    const label = document.getElementById('syncText');
+    if (state === 'saving') {
+        dot.classList.add('saving');
+    } else {
+        dot.classList.remove('saving');
+    }
+    label.textContent = text;
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function renderMembers() {
+    const container = document.getElementById('membersContainer');
+    container.innerHTML = membersState.map((m) => `
+        <div class="card">
+            <div>
+                <img src="${escapeHtml(m.avatar)}" alt="${escapeHtml(m.name)}" onerror="this.src='https://placehold.co/100x100/d8f3dc/1b4332?text=12+Sinh'">
+                <h3>${escapeHtml(m.name)}</h3>
+                <span class="member-role">${escapeHtml(m.role || 'Thành viên')}</span>
+                <p>Lớp: 12 Sinh</p>
+                <p class="member-motto">“${escapeHtml(m.motto || 'Cùng nhau cố gắng!')}”</p>
+            </div>
+            <div class="card-actions">
+                <button class="profile-btn" onclick="openMemberModal('${m.id}')">✏️ Xem &amp; Cập nhật hồ sơ</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderLessons() {
+    const container = document.getElementById('lessonsContainer');
+    container.innerHTML = lessonsState.map((lesson) => {
+        const activeLink = lesson.customLink && lesson.customLink.trim() !== '' ? lesson.customLink.trim() : lesson.defaultUrl;
+        const isExternal = activeLink.startsWith('http');
+        const statusMap = {
+            done: { label: '✅ Đã hoàn thành', cls: 'status-done' },
+            doing: { label: '🌿 Đang làm', cls: 'status-doing' },
+            todo: { label: '🌱 Chưa làm', cls: 'status-todo' }
+        };
+        const st = statusMap[lesson.status] || statusMap.todo;
+        const previewText = lesson.content && lesson.content.trim() !== ''
+            ? lesson.content
+            : 'Nhấn nút để xem nội dung hoặc làm bài tập';
+
+        return `
+            <div class="card lesson-card">
+                <div>
+                    <span class="status-badge ${st.cls}">${st.label}</span>
+                    <h3>${escapeHtml(lesson.title)}</h3>
+                    <p class="lesson-preview">${escapeHtml(previewText)}</p>
+                    ${lesson.author ? `<p style="font-size:12px; color:#40916c; font-weight:600;">👤 ${escapeHtml(lesson.author)}</p>` : ''}
+                </div>
+                <div class="card-actions">
+                    <a class="profile-btn" href="${escapeHtml(activeLink)}" ${isExternal ? 'target="_blank"' : ''}>Xem ${escapeHtml(lesson.title)}</a>
+                    <button class="profile-btn btn-secondary" onclick="openLessonModal('${lesson.id}')">📝 Làm bài / Cập nhật</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// Mở Modal Thành Viên
+window.openMemberModal = function(memberId) {
+    const member = membersState.find(m => m.id === memberId);
+    if (!member) return;
+    document.getElementById('editMemberId').value = member.id;
+    document.getElementById('memberModalTitle').textContent = `🌿 Hồ sơ: ${member.name}`;
+    document.getElementById('memberName').value = member.name || '';
+    document.getElementById('memberRole').value = member.role || '';
+    document.getElementById('memberAvatar').value = member.avatar || '';
+    document.getElementById('previewMemberAvatar').src = member.avatar || 'https://placehold.co/100x100/d8f3dc/1b4332?text=12+Sinh';
+    document.getElementById('memberMotto').value = member.motto || '';
+    document.getElementById('memberBio').value = member.bio || '';
+    document.getElementById('memberModal').classList.add('active');
+};
+
+document.getElementById('memberAvatar').addEventListener('input', (e) => {
+    document.getElementById('previewMemberAvatar').src = e.target.value.trim() || 'https://placehold.co/100x100/d8f3dc/1b4332?text=12+Sinh';
+});
+
+// Mở Modal Bài Tập
+window.openLessonModal = function(lessonId) {
+    const lesson = lessonsState.find(l => l.id === lessonId);
+    if (!lesson) return;
+    document.getElementById('editLessonId').value = lesson.id;
+    document.getElementById('lessonModalTitle').textContent = `📝 Làm bài tập: ${lesson.title}`;
+    document.getElementById('lessonStatus').value = lesson.status || 'todo';
+    document.getElementById('lessonAuthor').value = lesson.author || '';
+    document.getElementById('lessonLink').value = lesson.customLink || '';
+    document.getElementById('lessonContent').value = lesson.content === 'Nhấn nút để xem nội dung hoặc làm bài tập' ? '' : (lesson.content || '');
+    document.getElementById('lessonOriginalBtn').href = lesson.defaultUrl;
+    document.getElementById('lessonModal').classList.add('active');
+};
+
+window.closeModal = function(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+};
+
+// Lưu thông tin thành viên và đồng bộ Firestore
+document.getElementById('memberForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editMemberId').value;
+    const updated = {
+        id,
+        name: document.getElementById('memberName').value.trim() || 'Thành viên 12 Sinh',
+        role: document.getElementById('memberRole').value.trim() || 'Thành viên',
+        avatar: document.getElementById('memberAvatar').value.trim() || 'https://placehold.co/100x100/d8f3dc/1b4332?text=12+Sinh',
+        motto: document.getElementById('memberMotto').value.trim(),
+        bio: document.getElementById('memberBio').value.trim()
+    };
+
+    const idx = membersState.findIndex(m => m.id === id);
+    if (idx !== -1) membersState[idx] = updated;
+    renderMembers();
+    closeModal('memberModal');
+
+    if (db && currentUser) {
+        try {
+            setSyncStatus('saving', 'Đang đồng bộ hồ sơ...');
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'to2_members', id);
+            await setDoc(ref, updated, { merge: true });
+            setSyncStatus('synced', 'Đã đồng bộ trực tuyến');
+            showToast('✅ Đã cập nhật & đồng bộ hồ sơ cho cả tổ!');
+        } catch (err) {
+            console.error(err);
+            setSyncStatus('synced', 'Đã lưu cục bộ');
+            showToast('⚠️ Không thể đồng bộ đám mây, đã lưu tạm thời.');
+        }
+    } else {
+        showToast('✅ Đã cập nhật hồ sơ thành viên!');
+    }
+});
+
+// Lưu bài tập và đồng bộ Firestore
+document.getElementById('lessonForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('editLessonId').value;
+    const idx = lessonsState.findIndex(l => l.id === id);
+    if (idx === -1) return;
+
+    const currentLesson = lessonsState[idx];
+    const updated = {
+        ...currentLesson,
+        status: document.getElementById('lessonStatus').value,
+        author: document.getElementById('lessonAuthor').value.trim(),
+        customLink: document.getElementById('lessonLink').value.trim(),
+        content: document.getElementById('lessonContent').value.trim() || 'Nhấn nút để xem nội dung hoặc làm bài tập'
+    };
+
+    lessonsState[idx] = updated;
+    renderLessons();
+    closeModal('lessonModal');
+
+    if (db && currentUser) {
+        try {
+            setSyncStatus('saving', 'Đang đồng bộ bài tập...');
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'to2_lessons', id);
+            await setDoc(ref, updated, { merge: true });
+            setSyncStatus('synced', 'Đã đồng bộ trực tuyến');
+            showToast('✅ Đã lưu & đồng bộ bài tập cho cả tổ!');
+        } catch (err) {
+            console.error(err);
+            setSyncStatus('synced', 'Đã lưu cục bộ');
+            showToast('⚠️ Lỗi đồng bộ đám mây, đã cập nhật trên màn hình.');
+        }
+    } else {
+        showToast('✅ Đã lưu nội dung bài tập!');
+    }
+});
+
+// Khởi tạo giao diện ban đầu
+renderMembers();
+renderLessons();
+
+// Kết nối Firebase Realtime Sync
+async function initRealtimeSync() {
+    try {
+        if (typeof __firebase_config === 'undefined') {
+            setSyncStatus('synced', 'Chế độ học tập trực tiếp');
+            return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+        } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Lắng nghe thay đổi thành viên theo thời gian thực
+        const membersCol = collection(db, 'artifacts', appId, 'public', 'data', 'to2_members');
+        onSnapshot(membersCol, (snapshot) => {
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const idx = membersState.findIndex(m => m.id === docSnap.id);
+                if (idx !== -1) {
+                    membersState[idx] = { ...membersState[idx], ...data };
+                }
+            });
+            renderMembers();
+            setSyncStatus('synced', 'Đã đồng bộ trực tuyến');
+        }, (error) => {
+            console.error('Lỗi đồng bộ thành viên:', error);
+            setSyncStatus('synced', 'Lỗi đồng bộ thành viên');
+        });
+
+        // Lắng nghe thay đổi bài tập theo thời gian thực
+        const lessonsCol = collection(db, 'artifacts', appId, 'public', 'data', 'to2_lessons');
+        onSnapshot(lessonsCol, (snapshot) => {
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const idx = lessonsState.findIndex(l => l.id === docSnap.id);
+                if (idx !== -1) {
+                    lessonsState[idx] = { ...lessonsState[idx], ...data };
+                }
+            });
+            renderLessons();
+            setSyncStatus('synced', 'Đã đồng bộ trực tuyến');
+        }, (error) => {
+            console.error('Lỗi đồng bộ bài tập:', error);
+            setSyncStatus('synced', 'Lỗi đồng bộ bài tập');
+        });
+    } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus('synced', 'Sẵn sàng học tập');
+    }
+}
+
+initRealtimeSync();
+</script>
+
+</body>
+</html>
